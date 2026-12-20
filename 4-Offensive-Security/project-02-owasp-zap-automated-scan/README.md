@@ -15,6 +15,8 @@ Automated Vulnerability Scanning (OWASP ZAP)
 
 One automated ZAP scan against a practice web app running on my own PC. ZAP reported three alerts: two Medium and one Informational. Each one is backed by a screenshot, the target change is explained, and every limit of the scan is written down.
 
+### [📑 Open the visual index](ZAP-INDEX.md)
+
 </div>
 
 ---
@@ -371,6 +373,7 @@ These gaps are marked in the project instead of being hidden, so the results sho
 ```text
 project-02-owasp-zap-automated-scan/
 |-- README.md
+|-- ZAP-INDEX.md
 `-- screenshots/
     |-- 01-zap-home.png
     |-- 02-target-down-timeout.png
