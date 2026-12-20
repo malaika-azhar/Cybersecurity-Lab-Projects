@@ -6,13 +6,15 @@
 
 Manual Web Exploitation · Burp Suite Proxy · PortSwigger Web Security Academy
 
-![Burp Suite](https://img.shields.io/badge/Burp_Suite-Community_v2026.12.4-FF6633?style=for-the-badge&logo= &logoColor=white)
+![Burp Suite](https://img.shields.io/badge/Burp_Suite-Community_v2026.12.4-FF6633?style=for-the-badge)
 ![PortSwigger](https://img.shields.io/badge/PortSwigger-Web_Security_Academy-0D1B2A?style=for-the-badge)
-![OWASP](https://img.shields.io/badge/OWASP-Top_10-000000?style=for-the-badge&logo=owasp&logoColor=white)
+![OWASP](https://img.shields.io/badge/OWASP-Top_10-000000?style=for-the-badge)
 ![Cost](https://img.shields.io/badge/Cost-Free-2EA043?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen?style=for-the-badge)
 
 Four OWASP Top 10 vulnerability classes exploited end-to-end — intercepted, analyzed and solved using Burp Suite Community against PortSwigger's own vulnerable labs. Every request that triggered a bug is captured in Burp's proxy history as proof, not just the final "solved" banner.
+
+### [📑 Open the visual index](INDEX.md)
 
 </div>
 
