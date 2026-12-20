@@ -170,13 +170,13 @@ Exhibits 14 to 17.
 <tr>
 <td align="center" valign="top" width="50%">
 <a id="ex14"></a>
-<a href="screenshots/14-idor-lab-start.png"><img src="screenshots/14-idor-lab-start.png" width="380" alt="Exhibit 14"></a>
+<a href="screenshots/14-access-control-lab-start.png"><img src="screenshots/14-access-control-lab-start.png" width="380" alt="Exhibit 14"></a>
 <br><b>Exhibit 14 — Lab opened</b>
 <br><sub>"Unprotected admin functionality" — not solved</sub>
 </td>
 <td align="center" valign="top" width="50%">
 <a id="ex15"></a>
-<a href="screenshots/15-idor-robots-txt.png"><img src="screenshots/15-idor-robots-txt.png" width="380" alt="Exhibit 15"></a>
+<a href="screenshots/15-access-control-robots-txt.png"><img src="screenshots/15-access-control-robots-txt.png" width="380" alt="Exhibit 15"></a>
 <br><b>Exhibit 15 — robots.txt disclosure</b>
 <br><sub>Admin path <code>/administrator-panel</code> leaked</sub>
 </td>
@@ -184,13 +184,13 @@ Exhibits 14 to 17.
 <tr>
 <td align="center" valign="top" width="50%">
 <a id="ex16"></a>
-<a href="screenshots/16-idor-admin-panel.png"><img src="screenshots/16-idor-admin-panel.png" width="380" alt="Exhibit 16"></a>
+<a href="screenshots/16-access-control-admin-panel.png"><img src="screenshots/16-access-control-admin-panel.png" width="380" alt="Exhibit 16"></a>
 <br><b>Exhibit 16 — Admin panel reached</b>
 <br><sub>No authentication performed</sub>
 </td>
 <td align="center" valign="top" width="50%">
 <a id="ex17"></a>
-<a href="screenshots/17-idor-lab-solved.png"><img src="screenshots/17-idor-lab-solved.png" width="380" alt="Exhibit 17"></a>
+<a href="screenshots/17-access-control-lab-solved.png"><img src="screenshots/17-access-control-lab-solved.png" width="380" alt="Exhibit 17"></a>
 <br><b>Exhibit 17 — Lab solved</b>
 <br><sub>Target user deleted via the panel</sub>
 </td>
