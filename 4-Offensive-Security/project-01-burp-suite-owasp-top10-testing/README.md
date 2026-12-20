@@ -12,7 +12,7 @@ Manual Web Exploitation · Burp Suite Proxy · PortSwigger Web Security Academy
 ![Cost](https://img.shields.io/badge/Cost-Free-2EA043?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen?style=for-the-badge)
 
-Four OWASP Top 10 vulnerability classes exploited end-to-end — intercepted, analyzed and solved using Burp Suite Community against PortSwigger's own vulnerable labs. Every request that triggered a bug is captured in Burp's proxy history as proof, not just the final "solved" banner.
+Four vulnerability types from the OWASP Top 10, exploited end-to-end — intercepted, analyzed and solved using Burp Suite Community against PortSwigger's own vulnerable labs. Every request that triggered a bug is captured in Burp's proxy history as proof, not just the final "solved" banner.
 
 ### [📑 Open the visual index](BURP-INDEX.md)
 
@@ -44,7 +44,7 @@ Four OWASP Top 10 vulnerability classes exploited end-to-end — intercepted, an
 <a id="at-a-glance"></a>
 ## 📊 At a Glance
 
-| 🎯 Vulnerability Classes | 🧪 Labs Solved | 🖼️ Screenshots | 💰 Cost |
+| 🎯 Vulnerability Types | 🧪 Labs Solved | 🖼️ Screenshots | 💰 Cost |
 |:---:|:---:|:---:|:---:|
 | **4** | **4 / 4** | **21** | **$0** |
 
@@ -53,12 +53,12 @@ Four OWASP Top 10 vulnerability classes exploited end-to-end — intercepted, an
 <a id="project-background"></a>
 ## 📖 Project Background
 
-The goal of this project was to practice manual web application testing against real OWASP Top 10 vulnerability classes, using Burp Suite as the interception proxy and PortSwigger's Web Security Academy as the vulnerable target environment. Every lab was deliberately vulnerable by design (PortSwigger's own training infrastructure), so testing was legal and scoped to that platform only — no scanning or payload testing was done against any other site in this project.
+The goal of this project was to practice manual web application testing against real vulnerability types from the OWASP Top 10, using Burp Suite as the interception proxy and PortSwigger's Web Security Academy as the vulnerable target environment. Every lab was deliberately vulnerable by design (PortSwigger's own training infrastructure), so testing was legal and scoped to that platform only — no scanning or payload testing was done against any other site in this project.
 
-One topic was selected per vulnerability class rather than attempting every available lab, to keep the project realistic to complete in one sitting while still covering each class end-to-end: identify the flaw, exploit it, and prove the exploit with evidence from Burp's own proxy history.
+One topic was selected per vulnerability type rather than attempting every available lab, to keep the project realistic to complete in one sitting while still covering each type end-to-end: identify the flaw, exploit it, and prove the exploit with evidence from Burp's own proxy history.
 
 > [!NOTE]
-> All four labs are Apprentice-level, chosen deliberately as the entry point into each vulnerability class. Deeper labs (Practitioner/Expert) in each category are a natural next step, not attempted here.
+> All four labs are Apprentice-level, chosen deliberately as the entry point into each vulnerability type. Deeper labs (Practitioner/Expert) in each category are a natural next step, not attempted here.
 
 ---
 
@@ -106,7 +106,7 @@ flowchart LR
   'titleColor':'#1B2A4A', 'fontSize':'18px'
 }}}%%
 gantt
-    title Project Flow — Four Vulnerability Classes
+    title Project Flow — Four Vulnerability Types
     dateFormat YYYY-MM-DD
     axisFormat %b %d
     section Setup
@@ -246,7 +246,7 @@ flowchart TB
 A direct guess at `/admin` returned nothing. The actual admin path was disclosed in the site's own `robots.txt` file, under the `Disallow` directive — a common real-world mistake where developers assume hiding a path from search engines is the same as securing it.
 
 <p align="center">
-  <img src="screenshots/15-idor-robots-txt.png" alt="Exhibit 15 - robots.txt disclosure" width="850"><br>
+  <img src="screenshots/15-access-control-robots-txt.png" alt="Exhibit 15 - robots.txt disclosure" width="850"><br>
   <em>Exhibit 15 — robots.txt discloses the true admin path: <code>/administrator-panel</code></em>
 </p>
 
@@ -255,7 +255,7 @@ A direct guess at `/admin` returned nothing. The actual admin path was disclosed
 Navigated straight to `/administrator-panel` with no login at any point. The panel loaded with full user management functionality exposed.
 
 <p align="center">
-  <img src="screenshots/16-idor-admin-panel.png" alt="Exhibit 16 - admin panel access" width="850"><br>
+  <img src="screenshots/16-access-control-admin-panel.png" alt="Exhibit 16 - admin panel access" width="850"><br>
   <em>Exhibit 16 — Admin panel reached directly, no authentication performed — user list fully visible with delete actions</em>
 </p>
 
@@ -264,7 +264,7 @@ Navigated straight to `/administrator-panel` with no login at any point. The pan
 Deleted the target user `carlos` using the panel's own "Delete" action, confirming the functionality is fully usable by an unauthenticated visitor.
 
 <p align="center">
-  <img src="screenshots/17-idor-lab-solved.png" alt="Exhibit 17 - access control lab solved" width="850"><br>
+  <img src="screenshots/17-access-control-lab-solved.png" alt="Exhibit 17 - access control lab solved" width="850"><br>
   <em>Exhibit 17 — User deleted successfully; lab marked Solved</em>
 </p>
 
@@ -315,7 +315,7 @@ Rather than submit a code, manually changed the URL from `/login2` directly to `
 <a id="coverage-snapshot"></a>
 ## 🌟 Coverage Snapshot
 
-| 🎯 Vulnerability Class | ✅ Status | 📌 Technique |
+| 🎯 Vulnerability Type | ✅ Status | 📌 Technique |
 |---|---|---|
 | SQL Injection | Solved | Comment-based injection (`'--`) to bypass login authentication |
 | Cross-Site Scripting | Solved | Unencoded reflection of user input, executed as a `<script>` tag |
@@ -365,10 +365,11 @@ flowchart LR
 <a id="scope-limitations"></a>
 ## 🚧 Scope & Limitations
 
-- **One lab per vulnerability class:** Each OWASP Top 10 category in this project has one solved Apprentice-level lab, not an exhaustive sweep of every available lab in that category.
+- **One lab per vulnerability type:** Each OWASP Top 10 category in this project has one solved Apprentice-level lab, not an exhaustive sweep of every available lab in that category.
 - **Apprentice-level only:** Practitioner and Expert-level labs for these same categories (e.g. blind SQL injection, DOM-based XSS, 2FA brute-forcing with Burp Intruder macros) are a natural next step, not covered here.
 - **Scoped entirely to PortSwigger's own training labs:** No payload, scan, or request in this project was ever sent to a target outside `web-security-academy.net`.
 - **Burp Suite Community only:** No Burp Suite Professional features (automated scanner, advanced Intruder throughput) were used.
+- **Fixes are recommendations only:** The fixes come from general security knowledge. I did not apply them or re-test.
 
 ---
 
@@ -376,7 +377,7 @@ flowchart LR
 ## 🧠 What I Learned
 
 - **Hiding a path is not the same as securing it.** The broken access control lab's admin panel was only "hidden" via `robots.txt`, which is public information, not an access control.
-- **Client-side flow assumptions are a common root cause.** Both the broken access control lab and the 2FA bypass lab failed for the same underlying reason: the server trusted that a step had happened just because the client requested the next page in sequence.
+- **Both labs failed because the server did not check for itself:** the admin page had no authorization check, and the account page never checked that 2FA had been completed.
 - **Proxy history is the real evidence, not the "Solved" banner.** The banner shows the lab accepted the result; the request/response pair in Burp's history shows exactly what was sent and why it worked.
 
 ---
@@ -410,10 +411,10 @@ flowchart LR
 | 11 | `11-xss-lab-start.png` | XSS lab opened, not solved |
 | 12 | `12-xss-payload-result.png` | `<script>alert(1)</script>` executed successfully |
 | 13 | `13-xss-lab-solved.png` | XSS lab marked Solved |
-| 14 | `14-idor-lab-start.png` | Access control lab opened, not solved |
-| 15 | `15-idor-robots-txt.png` | `robots.txt` discloses the real admin path |
-| 16 | `16-idor-admin-panel.png` | Admin panel reached with no authentication |
-| 17 | `17-idor-lab-solved.png` | Target user deleted — lab solved |
+| 14 | `14-access-control-lab-start.png` | Access control lab opened, not solved |
+| 15 | `15-access-control-robots-txt.png` | `robots.txt` discloses the real admin path |
+| 16 | `16-access-control-admin-panel.png` | Admin panel reached with no authentication |
+| 17 | `17-access-control-lab-solved.png` | Target user deleted — lab solved |
 | 18 | `18-auth-lab-start.png` | Authentication (2FA) lab opened, not solved |
 | 19 | `19-auth-2fa-page.png` | 2FA code page observed on a known account |
 | 20 | `20-auth-carlos-2fa-page.png` | 2FA code page reached while logged in as the victim |
@@ -442,10 +443,10 @@ project-01-burp-suite-owasp-top10-testing/
     |-- 11-xss-lab-start.png
     |-- 12-xss-payload-result.png
     |-- 13-xss-lab-solved.png
-    |-- 14-idor-lab-start.png
-    |-- 15-idor-robots-txt.png
-    |-- 16-idor-admin-panel.png
-    |-- 17-idor-lab-solved.png
+    |-- 14-access-control-lab-start.png
+    |-- 15-access-control-robots-txt.png
+    |-- 16-access-control-admin-panel.png
+    |-- 17-access-control-lab-solved.png
     |-- 18-auth-lab-start.png
     |-- 19-auth-2fa-page.png
     |-- 20-auth-carlos-2fa-page.png
