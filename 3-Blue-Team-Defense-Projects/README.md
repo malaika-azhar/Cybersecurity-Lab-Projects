@@ -2,7 +2,7 @@
 
 # 🛡️ Blue Team Defense Projects
 
-**Blue Team Internship Portfolio — 18 Projects**
+**Blue Team Internship Portfolio — 20 Projects**
 
 SOC Operations · Detection Engineering · Digital Forensics & Incident Response
 
